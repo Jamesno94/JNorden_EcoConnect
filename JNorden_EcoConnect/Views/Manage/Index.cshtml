@@ -1,0 +1,49 @@
+﻿@model JNorden_EcoConnect.Models.ViewModels.IndexViewModel
+
+@{
+    ViewBag.Title = "Manage Account";
+}
+
+<h2>Manage Account</h2>
+
+@if (!string.IsNullOrWhiteSpace(ViewBag.StatusMessage))
+{
+    <p class="text-success">@ViewBag.StatusMessage</p>
+}
+
+<div class="eco-card">
+
+    <h4>Account Settings</h4>
+    <hr />
+
+    @* Allows the logged-in user to edit their own profile details *@
+    <p>
+        @Html.ActionLink(
+            "Edit Profile",
+            "EditProfile",
+            "Manage",
+            null,
+            new { @class = "btn btn-success" })
+    </p>
+
+    <hr />
+
+    <dl class="dl-horizontal">
+
+        <dt>Password:</dt>
+        <dd>
+            @if (Model.HasPassword)
+            {
+                @Html.ActionLink("Change your password", "ChangePassword", null, new { @class = "btn btn-primary btn-sm" })
+            }
+            else
+            {
+                @Html.ActionLink("Create password", "SetPassword", null, new { @class = "btn btn-primary btn-sm" })
+            }
+        </dd>
+
+ 
+
+    </dl>
+
+</div>

@@ -1,0 +1,154 @@
+﻿@model JNorden_EcoConnect.Models.ViewModels.CreateEmployeeViewModel
+
+@{
+    ViewBag.Title = "Create Employee";
+}
+
+<h2>Create Employee</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal eco-card">
+
+        <h4>Create New Staff Account</h4>
+        <hr />
+
+        @* Shows any validation errors *@
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        @* First name *@
+        <div class="form-group">
+            @Html.LabelFor(model => model.FirstName)
+            @Html.EditorFor(model => model.FirstName, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.FirstName, "", new { @class = "text-danger" })
+        </div>
+
+        <br />
+
+        @* Last name *@
+        <div class="form-group">
+            @Html.LabelFor(model => model.LastName)
+            @Html.EditorFor(model => model.LastName, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.LastName, "", new { @class = "text-danger" })
+        </div>
+
+        <br />
+
+        @* Street address *@
+        <div class="form-group">
+            @Html.LabelFor(model => model.Street)
+            @Html.EditorFor(model => model.Street, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.Street, "", new { @class = "text-danger" })
+        </div>
+
+        <br />
+
+        @* City *@
+        <div class="form-group">
+            @Html.LabelFor(model => model.City)
+            @Html.EditorFor(model => model.City, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.City, "", new { @class = "text-danger" })
+        </div>
+
+        <br />
+
+        @* Postcode *@
+        <div class="form-group">
+            @Html.LabelFor(model => model.PostCode)
+            @Html.EditorFor(model => model.PostCode, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.PostCode, "", new { @class = "text-danger" })
+        </div>
+
+        <br />
+
+        @* Email address *@
+        <div class="form-group">
+            @Html.LabelFor(model => model.Email)
+            @Html.EditorFor(model => model.Email, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.Email, "", new { @class = "text-danger" })
+        </div>
+
+        <br />
+
+        @* Confirm email address - this must match Email *@
+        <div class="form-group">
+            @Html.LabelFor(model => model.ConfirmEmail)
+            @Html.EditorFor(model => model.ConfirmEmail, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.ConfirmEmail, "", new { @class = "text-danger" })
+        </div>
+
+        <br />
+
+        @* Phone number *@
+        <div class="form-group">
+            @Html.LabelFor(model => model.PhoneNumber)
+            @Html.EditorFor(model => model.PhoneNumber, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.PhoneNumber, "", new { @class = "text-danger" })
+        </div>
+
+        <br />
+
+        @* Confirm phone number - this must match PhoneNumber *@
+        <div class="form-group">
+            @Html.LabelFor(model => model.ConfirmPhoneNumber)
+            @Html.EditorFor(model => model.ConfirmPhoneNumber, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.ConfirmPhoneNumber, "", new { @class = "text-danger" })
+        </div>
+
+        <br />
+
+        @* Password *@
+        <div class="form-group">
+            @Html.LabelFor(model => model.Password)
+            @Html.PasswordFor(model => model.Password, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.Password, "", new { @class = "text-danger" })
+        </div>
+
+        <br />
+
+        @* Confirm password - this must match Password *@
+        <div class="form-group">
+            @Html.LabelFor(model => model.ConfirmPassword)
+            @Html.PasswordFor(model => model.ConfirmPassword, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.ConfirmPassword, "", new { @class = "text-danger" })
+        </div>
+
+        <br />
+
+        @* Employment status shown on the employee account *@
+        <div class="form-group">
+            @Html.LabelFor(model => model.EmploymentStatus)
+            @Html.EnumDropDownListFor(model => model.EmploymentStatus, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.EmploymentStatus, "", new { @class = "text-danger" })
+        </div>
+
+        <br />
+
+        @* Role is selected from the list created in the AdminController *@
+        <div class="form-group">
+            @Html.LabelFor(model => model.Role)
+
+            @Html.DropDownListFor(
+                model => model.Role,
+                Model.Roles,
+                "-- Select Role --",
+                new { @class = "form-control" })
+
+            @Html.ValidationMessageFor(model => model.Role, "", new { @class = "text-danger" })
+        </div>
+
+        <br />
+
+        @* Create the new employee account *@
+        <input type="submit" value="Create Staff Account" class="btn btn-success" />
+
+        @Html.ActionLink("Back to Admin Dashboard", "Index", null, new { @class = "btn btn-default" })
+
+    </div>
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

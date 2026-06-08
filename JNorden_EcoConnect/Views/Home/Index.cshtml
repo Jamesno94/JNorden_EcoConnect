@@ -1,0 +1,68 @@
+﻿@{
+    ViewBag.Title = "Home Page";
+}
+
+<div class="eco-hero">
+    <div class="eco-hero-content">
+        <h1>EcoConnect</h1>
+        <p class="lead">
+            Connecting people, communities and ideas for a more sustainable future.
+        </p>
+
+        <p>
+            EcoConnect is a community-focused platform where users can read environmental posts,
+            discover local events, and take part in positive sustainability discussions.
+        </p>
+
+        <p>
+            @Html.ActionLink("View Blog", "Index", "BlogPosts", null, new { @class = "btn btn-success btn-lg" })
+            @Html.ActionLink("Contact Us", "Index", "Contact", null, new { @class = "btn btn-outline-success btn-lg" })
+        </p>
+    </div>
+</div>
+
+<div class="row eco-section">
+
+    <div class="col-md-4">
+        <div class="eco-card">
+            <h3>Read Posts</h3>
+            <p>
+                Explore blog posts written by EcoConnect staff about sustainability,
+                community projects and environmental awareness.
+            </p>
+            @Html.ActionLink("Go to Blog", "Index", "BlogPosts", null, new { @class = "btn btn-success" })
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="eco-card">
+            <h3>Discover Events</h3>
+            <p>
+                Find upcoming EcoConnect events including clean-up days, awareness sessions
+                and community sustainability activities.
+            </p>
+            @Html.ActionLink("View Events", "Index", "BlogPosts", null, new { @class = "btn btn-success" })
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="eco-card">
+            <h3>Join the Discussion</h3>
+            <p>
+                Registered users can comment on posts, share ideas and engage with the
+                EcoConnect community in a safe moderated space.
+            </p>
+            @Html.ActionLink("Register", "Register", "Account", null, new { @class = "btn btn-success" })
+        </div>
+    </div>
+
+</div>
+
+<div class="eco-card eco-about-block">
+    <h2>Why EcoConnect?</h2>
+    <p>
+        EcoConnect supports environmental awareness by giving the community one place to
+        access updates, events and discussions. The platform encourages responsible online
+        interaction through role-based access, moderation tools and language filtering.
+    </p>
+</div>

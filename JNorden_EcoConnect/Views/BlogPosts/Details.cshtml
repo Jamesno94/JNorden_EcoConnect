@@ -1,0 +1,196 @@
+﻿@model JNorden_EcoConnect.Models.BlogPost
+@using Microsoft.AspNet.Identity
+
+@{
+    ViewBag.Title = "Blog Details";
+}
+
+<div class="eco-card">
+
+    @* Display the title of the blog post or event *@
+    <h2>@Model.Title</h2>
+
+    @* Show author and creation date *@
+    <p class="text-muted">
+        Posted by
+        @(Model.Author != null
+            ? Model.Author.FirstName + " " + Model.Author.LastName
+            : "Unknown")
+        on @Model.CreatedAt.ToString("dd/MM/yyyy HH:mm")
+    </p>
+
+    <hr />
+
+    <p>
+        <strong>Type:</strong> @Model.PostType
+    </p>
+
+    <p>
+        <strong>Category:</strong>
+        @(Model.Category != null ? Model.Category.CategoryName : "No Category")
+    </p>
+
+    @if (Model.PostType == JNorden_EcoConnect.Models.PostType.Event)
+    {
+        <div class="alert alert-info">
+            <p><strong>Location:</strong> @Model.EventLocation</p>
+            <p>
+                <strong>Date & Time:</strong>
+                @(Model.EventDateTime.HasValue
+                    ? Model.EventDateTime.Value.ToString("dd/MM/yyyy HH:mm")
+                    : "Not Set")
+            </p>
+        </div>
+    }
+
+    <hr />
+
+    <div>
+        @Html.Raw(Model.Content.Replace("\n", "<br />"))
+    </div>
+
+    <br />
+
+    @if ((Request.IsAuthenticated &&
+          !User.IsInRole("Suspended") &&
+          Model.AuthorId == User.Identity.GetUserId())
+          ||
+          User.IsInRole("Moderator")
+          ||
+          User.IsInRole("Admin"))
+    {
+        @Html.ActionLink("Edit", "Edit", new { id = Model.BlogPostId }, new { @class = "btn btn-warning" })
+        @Html.ActionLink("Delete", "Delete", new { id = Model.BlogPostId }, new { @class = "btn btn-danger" })
+    }
+
+</div>
+
+<hr />
+
+<h3>Comments</h3>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-warning">
+        @TempData["Error"]
+    </div>
+}
+
+@if (Model.Comments != null && Model.Comments.Any())
+{
+    foreach (var comment in Model.Comments.OrderByDescending(c => c.CreatedAt))
+    {
+        <div class="eco-card">
+
+            <p>@comment.Content</p>
+
+            <p class="text-muted">
+                Posted by
+                @(comment.Author != null
+                    ? comment.Author.FirstName + " " + comment.Author.LastName
+                    : "Unknown")
+                on @comment.CreatedAt.ToString("dd/MM/yyyy HH:mm")
+            </p>
+
+            @* Users can flag comments for moderator review unless already flagged *@
+            @if (Request.IsAuthenticated &&
+                 !User.IsInRole("Suspended") &&
+                 !comment.IsFlagged)
+            {
+                using (Html.BeginForm("FlagComment", "BlogPosts", new { id = comment.CommentId }, FormMethod.Post, new { style = "display:inline;" }))
+                {
+                    @Html.AntiForgeryToken()
+
+                    <button type="submit" class="btn btn-warning btn-sm">
+                        Flag Comment
+                    </button>
+                }
+            }
+
+            @if (comment.IsFlagged)
+            {
+                <span class="label label-warning">Flagged for Review</span>
+            }
+
+            @* Users can edit their own comments *@
+            @if (Request.IsAuthenticated &&
+                 !User.IsInRole("Suspended") &&
+                 comment.AuthorId == User.Identity.GetUserId())
+            {
+                @Html.ActionLink("Edit", "EditComment", new { id = comment.CommentId }, new { @class = "btn btn-warning btn-sm" })
+            }
+
+            @* Comment owner, moderator or admin can delete comments *@
+            @if (Request.IsAuthenticated &&
+                 !User.IsInRole("Suspended") &&
+                 (comment.AuthorId == User.Identity.GetUserId()
+                 || User.IsInRole("Moderator")
+                 || User.IsInRole("Admin")))
+            {
+                using (Html.BeginForm("DeleteComment", "BlogPosts", new { id = comment.CommentId }, FormMethod.Post, new { style = "display:inline;" }))
+                {
+                    @Html.AntiForgeryToken()
+
+                    <button type="submit" class="btn btn-danger btn-sm">
+                        Delete
+                    </button>
+                }
+            }
+
+        </div>
+    }
+}
+else
+{
+    <div class="alert alert-info">
+        No comments have been posted yet.
+    </div>
+}
+
+<hr />
+
+@if (Request.IsAuthenticated && !User.IsInRole("Suspended"))
+{
+    <div class="eco-card">
+
+        <h4>Add Comment</h4>
+
+        @using (Html.BeginForm("AddComment", "BlogPosts", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+            @Html.Hidden("blogPostId", Model.BlogPostId)
+
+            <div class="form-group">
+                <textarea name="content"
+                          class="form-control"
+                          rows="4"
+                          placeholder="Write your comment here..."></textarea>
+            </div>
+
+            <br />
+
+            <button type="submit" class="btn btn-success">
+                Post Comment
+            </button>
+        }
+
+    </div>
+}
+else if (Request.IsAuthenticated && User.IsInRole("Suspended"))
+{
+    <div class="alert alert-warning">
+        Your account is suspended.
+        You can read posts and comments but cannot comment or interact with content.
+    </div>
+}
+else
+{
+    <div class="alert alert-info">
+        @Html.ActionLink("Log In", "Login", "Account")
+        to join the discussion.
+    </div>
+}
+
+<br />
+
+@Html.ActionLink("Back to Blog", "Index", null, new { @class = "btn btn-primary" })

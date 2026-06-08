@@ -1,0 +1,82 @@
+﻿@model IEnumerable<JNorden_EcoConnect.Models.Comment>
+
+@{
+    ViewBag.Title = "Moderator Dashboard";
+}
+
+<h2>Moderator Dashboard</h2>
+
+<div class="eco-card">
+    <h4>Flagged Comments</h4>
+
+    <p>
+        This page allows moderators and admins to review comments that users have flagged.
+    </p>
+</div>
+
+@if (Model != null && Model.Any())
+{
+    <table class="table table-striped table-bordered">
+        <tr>
+            <th>Comment</th>
+            <th>Post</th>
+            <th>Author</th>
+            <th>Date Posted</th>
+            <th>Actions</th>
+        </tr>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Content</td>
+
+                <td>
+                    @if (item.BlogPost != null)
+                    {
+                        @Html.ActionLink(item.BlogPost.Title, "Details", new { id = item.BlogPostId })
+                    }
+                    else
+                    {
+                        <span>Unknown Post</span>
+                    }
+                </td>
+
+                <td>
+                    @(item.Author != null ? item.Author.FirstName + " " + item.Author.LastName : "Unknown")
+                </td>
+
+                <td>
+                    @item.CreatedAt.ToString("dd/MM/yyyy HH:mm")
+                </td>
+
+                <td>
+                    @* Moderator can delete unsuitable comments *@
+                    @using (Html.BeginForm("DeleteComment", "BlogPosts", new { id = item.CommentId }, FormMethod.Post, new { style = "display:inline;" }))
+                    {
+                        @Html.AntiForgeryToken()
+
+                        <button type="submit" class="btn btn-danger btn-sm">
+                            Delete
+                        </button>
+                    }
+
+                    @* Moderator can clear the flag if the comment is acceptable *@
+                    @using (Html.BeginForm("MarkCommentReviewed", "BlogPosts", new { id = item.CommentId }, FormMethod.Post, new { style = "display:inline;" }))
+                    {
+                        @Html.AntiForgeryToken()
+
+                        <button type="submit" class="btn btn-success btn-sm">
+                            Mark Reviewed
+                        </button>
+                    }
+                </td>
+            </tr>
+        }
+    </table>
+}
+else
+{
+    <div class="alert alert-info">
+        There are currently no flagged comments to review.
+    </div>
+}

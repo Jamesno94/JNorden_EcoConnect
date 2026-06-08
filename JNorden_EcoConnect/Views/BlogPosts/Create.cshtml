@@ -1,0 +1,90 @@
+﻿@model JNorden_EcoConnect.Models.BlogPost
+
+@{
+    ViewBag.Title = "Create Post";
+}
+
+<h2>Create Post</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+<div class="form-horizontal eco-card">
+
+    <h4>New Blog or Event Post</h4>
+    <hr />
+
+    @* Shows validation errors from the model/controller *@
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+    @* Choose whether this is a normal blog post or an event *@
+    <div class="form-group">
+        @Html.LabelFor(model => model.PostType)
+        @Html.EnumDropDownListFor(model => model.PostType, new { @class = "form-control" })
+        @Html.ValidationMessageFor(model => model.PostType, "", new { @class = "text-danger" })
+    </div>
+
+    <br />
+
+    @* Choose the category for this blog/event post *@
+    <div class="form-group">
+        @Html.LabelFor(model => model.CategoryId)
+
+        @Html.DropDownList(
+            "CategoryId",
+            null,
+            "-- Select Category --",
+            new { @class = "form-control" })
+
+        @Html.ValidationMessageFor(model => model.CategoryId, "", new { @class = "text-danger" })
+    </div>
+
+    <br />
+
+    @* Event location is only required if Post Type is Event *@
+    <div class="form-group">
+        @Html.LabelFor(model => model.EventLocation)
+        @Html.EditorFor(model => model.EventLocation, new { htmlAttributes = new { @class = "form-control", placeholder = "Only required for event posts" } })
+        @Html.ValidationMessageFor(model => model.EventLocation, "", new { @class = "text-danger" })
+    </div>
+
+    <br />
+
+    @* Event date and time is only required if Post Type is Event *@
+    <div class="form-group">
+        @Html.LabelFor(model => model.EventDateTime)
+        @Html.TextBoxFor(model => model.EventDateTime, "{0:yyyy-MM-ddTHH:mm}", new { @class = "form-control", type = "datetime-local" })
+        @Html.ValidationMessageFor(model => model.EventDateTime, "", new { @class = "text-danger" })
+    </div>
+
+    <br />
+
+    @* Post title *@
+    <div class="form-group">
+        @Html.LabelFor(model => model.Title)
+        @Html.EditorFor(model => model.Title, new { htmlAttributes = new { @class = "form-control" } })
+        @Html.ValidationMessageFor(model => model.Title, "", new { @class = "text-danger" })
+    </div>
+
+    <br />
+
+    @* Main post content *@
+    <div class="form-group">
+        @Html.LabelFor(model => model.Content)
+        @Html.TextAreaFor(model => model.Content, new { @class = "form-control", rows = 8 })
+        @Html.ValidationMessageFor(model => model.Content, "", new { @class = "text-danger" })
+    </div>
+    
+
+    <br />
+
+    <input type="submit" value="Publish Post" class="btn btn-success" />
+    @Html.ActionLink("Back to Blog", "Index", null, new { @class = "btn btn-default" })
+
+</div>
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

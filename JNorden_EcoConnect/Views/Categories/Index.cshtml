@@ -1,0 +1,47 @@
+﻿@model IEnumerable<JNorden_EcoConnect.Models.Category>
+
+@{
+    ViewBag.Title = "Manage Categories";
+}
+
+<h2>Manage Categories</h2>
+
+<div class="eco-card">
+
+    <p>
+        @Html.ActionLink("Create New Category", "Create", null, new { @class = "btn btn-success" })
+    </p>
+
+    @if (Model != null && Model.Any())
+    {
+        <table class="table table-striped">
+            <tr>
+                <th>Category Name</th>
+                <th>Description</th>
+                <th>Actions</th>
+            </tr>
+
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.CategoryName</td>
+                    <td>@item.Description</td>
+                    <td>
+                        @* Edit the selected category *@
+                        @Html.ActionLink("Edit", "Edit", new { id = item.CategoryId })
+
+                        |
+
+                        @* Delete the selected category *@
+                        @Html.ActionLink("Delete", "Delete", new { id = item.CategoryId })
+                    </td>
+                </tr>
+            }
+        </table>
+    }
+    else
+    {
+        <p>No categories have been created yet.</p>
+    }
+
+</div>

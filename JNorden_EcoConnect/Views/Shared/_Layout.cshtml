@@ -1,0 +1,109 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    @* Page title shown in the browser tab *@
+    <title>@ViewBag.Title - EcoConnect</title>
+
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+</head>
+
+<body>
+    @* Main EcoConnect navigation bar *@
+    <nav class="navbar navbar-expand-sm navbar-dark eco-navbar">
+        <div class="container">
+
+            @* Main site name/logo link *@
+            @Html.ActionLink("EcoConnect", "Index", "Home", new { area = "" }, new { @class = "navbar-brand" })
+
+            @* Mobile navigation button *@
+            <button type="button"
+                    class="navbar-toggler"
+                    data-bs-toggle="collapse"
+                    data-bs-target=".navbar-collapse"
+                    title="Toggle navigation"
+                    aria-controls="navbarSupportedContent"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
+                <ul class="navbar-nav flex-grow-1">
+
+                    @* General public pages *@
+                    <li class="nav-item">
+                        @Html.ActionLink("Home", "Index", "Home", new { area = "" }, new { @class = "nav-link" })
+                    </li>
+
+                    <li class="nav-item">
+                        @Html.ActionLink("About", "About", "Home", new { area = "" }, new { @class = "nav-link" })
+                    </li>
+
+                    <li class="nav-item">
+                        @Html.ActionLink("Contact", "Index", "Contact", new { area = "" }, new { @class = "nav-link" })
+                    </li>
+
+                    <li class="nav-item">
+                        @Html.ActionLink("Blog", "Index", "BlogPosts", new { area = "" }, new { @class = "nav-link" })
+                    </li>
+
+                    @if (Request.IsAuthenticated)
+                    {
+                        if (User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item">
+                                @Html.ActionLink("Admin Dashboard", "Index", "Admin", new { area = "" }, new { @class = "nav-link" })
+                            </li>
+                        }
+
+                        if (User.IsInRole("Staff") || User.IsInRole("Moderator") || User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item">
+                                @Html.ActionLink("Create Blog", "Create", "BlogPosts", new { area = "" }, new { @class = "nav-link" })
+                            </li>
+
+                         
+                        }
+
+                        if (User.IsInRole("Moderator") || User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item">
+                                @Html.ActionLink("Moderator Dashboard", "ModeratorDashboard", "BlogPosts", new { area = "" }, new { @class = "nav-link" })
+                            </li>
+
+                            <li class="nav-item">
+                                @Html.ActionLink("Moderate Comments", "ModerateComments", "BlogPosts", new { area = "" }, new { @class = "nav-link" })
+                            </li>
+
+                            <li class="nav-item">
+                                @Html.ActionLink("Manage Categories", "Index", "Categories", new { area = "" }, new { @class = "nav-link" })
+                            </li>
+                        }
+                    }
+                </ul>
+
+                @* Login/register/logout links *@
+                @Html.Partial("_LoginPartial")
+            </div>
+        </div>
+    </nav>
+
+    <div class="container body-content">
+        @RenderBody()
+
+        <hr />
+
+        <footer>
+            <p>&copy; @DateTime.Now.Year - EcoConnect</p>
+        </footer>
+    </div>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,146 @@
+﻿@model IEnumerable<JNorden_EcoConnect.Models.User>
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<br />
+
+<p>
+    @Html.ActionLink("Create New Staff", "CreateEmployee")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.UserName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.FirstName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.LastName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.RegisteredAt)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.IsActive)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.IsSuspended)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.CurrentRole)
+        </th>
+        
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.UserName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.FirstName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.LastName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.RegisteredAt)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.IsActive)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.IsSuspended)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.CurrentRole)
+        </td>
+
+      
+        <td>
+
+            @* Edit the selected user *@
+            @Html.ActionLink(
+                "Edit",
+                "Edit" + (item is JNorden_EcoConnect.Models.Employee ? "Staff" : "Customer"),
+                new { id = item.Id })
+
+            |
+
+            @* Suspend or unsuspend the selected user *@
+            @if (!item.IsSuspended)
+            {
+                using (Html.BeginForm("SuspendUser", "Admin", new { id = item.Id }, FormMethod.Post, new { style = "display:inline;" }))
+                {
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-danger btn-xs">Suspend</button>
+                }
+            }
+            else
+            {
+                using (Html.BeginForm("UnsuspendUser", "Admin", new { id = item.Id }, FormMethod.Post, new { style = "display:inline;" }))
+                {
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-success btn-xs">Unsuspend</button>
+                }
+            }
+
+            @* Staff can only be promoted to Moderator *@
+            @if (item.CurrentRole == "Staff")
+            {
+                @: |
+
+                using (Html.BeginForm("PromoteToModerator", "Admin", new { id = item.Id }, FormMethod.Post, new { style = "display:inline;" }))
+                {
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-info btn-xs">Promote</button>
+                }
+            }
+
+            @* Moderators can be promoted to Admin or demoted to Staff *@
+            @if (item.CurrentRole == "Moderator")
+            {
+                @: |
+
+                using (Html.BeginForm("PromoteToAdmin", "Admin", new { id = item.Id }, FormMethod.Post, new { style = "display:inline;" }))
+                {
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-warning btn-xs">Promote</button>
+                }
+
+                @: |
+
+                using (Html.BeginForm("DemoteToStaff", "Admin", new { id = item.Id }, FormMethod.Post, new { style = "display:inline;" }))
+                {
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-secondary btn-xs">Demote</button>
+                }
+            }
+
+            @* Admins can be demoted back to Moderator *@
+            @if (item.CurrentRole == "Admin")
+            {
+                @: |
+
+                using (Html.BeginForm("DemoteToModerator", "Admin", new { id = item.Id }, FormMethod.Post, new { style = "display:inline;" }))
+                {
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-secondary btn-xs">Demote</button>
+                }
+            }
+
+            |
+
+            @* Opens the delete confirmation page *@
+            @Html.ActionLink("Delete", "DeleteUser", new { id = item.Id })
+
+        </td>
+        
+    </tr>
+}
+
+</table>

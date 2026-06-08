@@ -1,0 +1,40 @@
+﻿@model JNorden_EcoConnect.Models.User
+
+@{
+    ViewBag.Title = "Delete User";
+}
+
+<h2>Delete User</h2>
+
+<div class="alert alert-danger">
+    Are you sure you want to delete this user account?
+</div>
+
+<div class="eco-card">
+
+    <h4>@Model.UserName</h4>
+
+    <p>
+        <strong>Name:</strong>
+        @Model.FirstName @Model.LastName
+    </p>
+
+    <p>
+        <strong>Role:</strong>
+        @Model.CurrentRole
+    </p>
+
+    <p>
+        <strong>Suspended:</strong>
+        @Model.IsSuspended
+    </p>
+
+    @using (Html.BeginForm("DeleteUser", "Admin", new { id = Model.Id }, FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+
+        <input type="submit" value="Delete User" class="btn btn-danger" />
+        @Html.ActionLink("Cancel", "Index", null, new { @class = "btn btn-default" })
+    }
+
+</div>

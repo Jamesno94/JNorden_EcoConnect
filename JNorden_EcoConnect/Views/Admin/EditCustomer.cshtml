@@ -1,0 +1,101 @@
+﻿@model JNorden_EcoConnect.Models.Customer
+
+@{
+    ViewBag.Title = "Edit Customer";
+}
+
+<h2>Edit Customer</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal eco-card">
+
+        @* Show any validation errors *@
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        @* Keep the customer ID so the controller knows which user to update *@
+        @Html.HiddenFor(model => model.Id)
+
+        @* Customer first name *@
+        <div class="form-group">
+            @Html.LabelFor(model => model.FirstName)
+            @Html.EditorFor(model => model.FirstName, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.FirstName, "", new { @class = "text-danger" })
+        </div>
+
+        <br />
+
+        @* Customer last name *@
+        <div class="form-group">
+            @Html.LabelFor(model => model.LastName)
+            @Html.EditorFor(model => model.LastName, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.LastName, "", new { @class = "text-danger" })
+        </div>
+
+        <br />
+
+        @* Customer street address *@
+        <div class="form-group">
+            @Html.LabelFor(model => model.Street)
+            @Html.EditorFor(model => model.Street, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.Street, "", new { @class = "text-danger" })
+        </div>
+
+        <br />
+
+        @* Customer city *@
+        <div class="form-group">
+            @Html.LabelFor(model => model.City)
+            @Html.EditorFor(model => model.City, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.City, "", new { @class = "text-danger" })
+        </div>
+
+        <br />
+
+        @* Customer postcode *@
+        <div class="form-group">
+            @Html.LabelFor(model => model.PostCode)
+            @Html.EditorFor(model => model.PostCode, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.PostCode, "", new { @class = "text-danger" })
+        </div>
+
+        <br />
+
+        @* Customer phone number *@
+        <div class="form-group">
+            @Html.LabelFor(model => model.PhoneNumber)
+            @Html.EditorFor(model => model.PhoneNumber, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.PhoneNumber, "", new { @class = "text-danger" })
+        </div>
+
+        <br />
+
+        @* Shows if the customer account is active *@
+        <div class="form-group">
+            <label>
+                @Html.CheckBoxFor(model => model.IsActive)
+                Active
+            </label>
+        </div>
+
+        @* Shows if the customer account is suspended *@
+        <div class="form-group">
+            <label>
+                @Html.CheckBoxFor(model => model.IsSuspended)
+                Suspended
+            </label>
+        </div>
+
+        <br />
+
+        <input type="submit" value="Save Changes" class="btn btn-success" />
+        @Html.ActionLink("Back to Admin Dashboard", "Index", null, new { @class = "btn btn-default" })
+
+    </div>
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

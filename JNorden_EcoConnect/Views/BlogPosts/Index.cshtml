@@ -1,0 +1,142 @@
+﻿@model IEnumerable<JNorden_EcoConnect.Models.BlogPost>
+@using Microsoft.AspNet.Identity
+
+@{
+    ViewBag.Title = "EcoConnect Blog";
+}
+
+<h2>EcoConnect Blog</h2>
+
+@* Staff, moderators and admins can create new blog/event posts *@
+@if (User.IsInRole("Staff") || User.IsInRole("Moderator") || User.IsInRole("Admin"))
+{
+    <p>
+        @Html.ActionLink("Create New Post", "Create", null, new { @class = "btn btn-success" })
+    </p>
+}
+
+@* Allows all users to filter posts and events by category *@
+@using (Html.BeginForm("Index", "BlogPosts", FormMethod.Get))
+{
+    <div class="eco-card">
+        <label for="categoryId"><strong>Filter by Category</strong></label>
+
+        @Html.DropDownList(
+            "categoryId",
+            ViewBag.CategoryId as SelectList,
+            "All Categories",
+            new { @class = "form-control" })
+
+        <br />
+
+        <button type="submit" class="btn btn-success">Search</button>
+        @Html.ActionLink("Clear", "Index", null, new { @class = "btn btn-default" })
+    </div>
+}
+
+@* Check if there are any posts to display *@
+@if (Model != null && Model.Any())
+{
+    <div class="row">
+
+        @* Loop through each blog/event post in the database *@
+        @foreach (var item in Model)
+        {
+            <div class="col-md-6">
+
+                <div class="eco-card">
+
+                    @* Display the post title *@
+                    <h4>@item.Title</h4>
+
+                    @* Display author and creation date *@
+                    <p class="text-muted">
+                        Posted by
+                        @(item.Author != null
+                            ? item.Author.FirstName + " " + item.Author.LastName
+                            : "Unknown")
+                        on @item.CreatedAt.ToString("dd/MM/yyyy")
+                    </p>
+
+                    @* Show whether this is a blog post or event *@
+                    <p>
+                        <strong>Type:</strong> @item.PostType
+                    </p>
+
+                    @* Show the category for this post/event *@
+                    <p>
+                        <strong>Category:</strong>
+                        @(item.Category != null ? item.Category.CategoryName : "No Category")
+                    </p>
+
+                    @* If this is an event, display the event information *@
+                    @if (item.PostType == JNorden_EcoConnect.Models.PostType.Event)
+                    {
+                        <div class="alert alert-info">
+
+                            <p>
+                                <strong>Location:</strong>
+                                @item.EventLocation
+                            </p>
+
+                            <p>
+                                <strong>Event Date:</strong>
+                                @(item.EventDateTime.HasValue
+                                    ? item.EventDateTime.Value.ToString("dd/MM/yyyy HH:mm")
+                                    : "Not Set")
+                            </p>
+
+                        </div>
+                    }
+
+                    @* Display a short preview instead of the full post *@
+                    <p>
+                        @(item.Content.Length > 180
+                            ? item.Content.Substring(0, 180) + "..."
+                            : item.Content)
+                    </p>
+
+                    @* Link to the full blog/event post *@
+                    @Html.ActionLink(
+                        "Read More",
+                        "Details",
+                        new { id = item.BlogPostId },
+                        new { @class = "btn btn-primary" })
+
+                    @* Only the author, moderator or admin can edit/delete posts *@
+                    @if ((Request.IsAuthenticated &&
+                         !User.IsInRole("Suspended") &&
+                         item.AuthorId == User.Identity.GetUserId())
+                         ||
+                         User.IsInRole("Moderator")
+                         ||
+                         User.IsInRole("Admin"))
+                    {
+                        @Html.ActionLink(
+                            "Edit",
+                            "Edit",
+                            new { id = item.BlogPostId },
+                            new { @class = "btn btn-warning" })
+
+                        @Html.ActionLink(
+                            "Delete",
+                            "Delete",
+                            new { id = item.BlogPostId },
+                            new { @class = "btn btn-danger" })
+                    }
+
+                </div>
+
+                <br />
+
+            </div>
+        }
+
+    </div>
+}
+else
+{
+    <div class="alert alert-info">
+        No blog posts or events have been created yet.
+    </div>
+}

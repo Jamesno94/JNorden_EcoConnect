@@ -1,0 +1,32 @@
+﻿@model JNorden_EcoConnect.Models.BlogPost
+
+@{
+    ViewBag.Title = "Delete Blog Post";
+}
+
+<h2>Delete Blog Post</h2>
+
+<div class="alert alert-danger">
+    Are you sure you want to delete this blog post?
+</div>
+
+<div class="eco-card">
+
+    <h4>@Model.Title</h4>
+
+    <p class="text-muted">
+        Posted on @Model.CreatedAt.ToString("dd/MM/yyyy")
+    </p>
+
+    <p>@Model.Content</p>
+
+    @* Confirm deletion form *@
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <input type="submit" value="Delete" class="btn btn-danger" />
+        @Html.ActionLink("Cancel", "Details", new { id = Model.BlogPostId }, new { @class = "btn btn-default" })
+    }
+
+</div>
